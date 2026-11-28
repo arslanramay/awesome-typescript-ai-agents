@@ -1,16 +1,17 @@
-# Awesome TypeScript AI Agents — Mastra, LangGraph.js, MCP & More
+# Awesome TypeScript AI Agents
 
 [![Awesome](https://awesome.re/badge.svg)](https://github.com/sindresorhus/awesome)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg)](LICENSE)
 
-Open-source tools for building AI agents with TypeScript and Node.js: agent frameworks, MCP servers and clients, chat UI, browser automation, local models, durable workflows, evals and tracing.
+Open-source tools for building AI agents in TypeScript and Node.js: agent frameworks such as Mastra, LangGraph.js, the Vercel AI SDK and the OpenAI Agents SDK, plus MCP servers and clients, chat UI, browser automation, local models, durable workflows, evals and tracing.
 
 Most agent tooling is written for Python first. This list collects the projects that treat TypeScript as the main language and says when each one fits. Every entry is a public repository. Licences come from GitHub, and "see repository" means GitHub couldn't classify the licence file, so read it before you adopt the project. Some entries have a hosted product next to the open-source code; check what is free before you commit.
 
 ## Contents
 
-- [Start here](#start-here)
+- [Which tool do I need?](#which-tool-do-i-need)
+- [Which TypeScript AI agent framework should I use?](#which-typescript-ai-agent-framework-should-i-use)
 - [Agent frameworks](#agent-frameworks)
 - [MCP in TypeScript](#mcp-in-typescript)
 - [UI and chat](#ui-and-chat)
@@ -18,10 +19,12 @@ Most agent tooling is written for Python first. This list collects the projects 
 - [Local models from Node](#local-models-from-node)
 - [Durable workflows and queues](#durable-workflows-and-queues)
 - [Evals and tracing](#evals-and-tracing)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [Related lists](#related-lists)
+- [Related repositories](#related-repositories)
 
-## Start here
+## Which tool do I need?
 
 | You want to | Look at |
 |---|---|
@@ -35,14 +38,18 @@ Most agent tooling is written for Python first. This list collects the projects 
 | Make a long agent run survive crashes and retries | [Inngest](https://github.com/inngest/inngest) or [Trigger.dev](https://github.com/triggerdotdev/trigger.dev). |
 | Test prompts and trace what your agent did | [Promptfoo](https://github.com/promptfoo/promptfoo) and [Langfuse](https://github.com/langfuse/langfuse). |
 
-How to choose between the main frameworks, from what their READMEs say:
+## Which TypeScript AI agent framework should I use?
 
-- Mastra bundles agents, a graph workflow engine, memory, evals and observability in one package.
-- LangGraph.js calls itself a low-level orchestration framework with durable execution and human-in-the-loop.
-- The Vercel AI SDK is a provider-agnostic toolkit that targets UI frameworks and Node.js alike.
-- The OpenAI Agents SDK centres on handoffs, guardrails and built-in tracing, and isn't limited to OpenAI models.
+What each framework's README says, and when to take it:
 
-A rough rule: take Mastra for an all-in-one stack, LangGraph.js when you want explicit control over state, the AI SDK when the UI is the centre of the app, and the OpenAI SDK when handoffs between agents are the core idea.
+| Framework | From its README | Best when |
+|---|---|---|
+| [Mastra](https://github.com/mastra-ai/mastra) | Bundles agents, a graph workflow engine, memory, evals and observability in one package. | You want an all-in-one stack. |
+| [LangGraph.js](https://github.com/langchain-ai/langgraphjs) | Calls itself a low-level orchestration framework with durable execution and human-in-the-loop. | You want explicit control over state. |
+| [Vercel AI SDK](https://github.com/vercel/ai) | A provider-agnostic toolkit that targets UI frameworks and Node.js alike. | The UI is the centre of the app. |
+| [OpenAI Agents SDK for JS](https://github.com/openai/openai-agents-js) | Centres on handoffs, guardrails and built-in tracing, and isn't limited to OpenAI models. | Handoffs between agents are the core idea. |
+
+That is a rough rule, not a ranking.
 
 ## Agent frameworks
 
@@ -98,6 +105,20 @@ A rough rule: take Mastra for an all-in-one stack, LangGraph.js when you want ex
 - [OpenInference](https://github.com/Arize-ai/openinference) — OpenTelemetry conventions and instrumentation for LLM calls, tools and retrieval, with JavaScript packages. Apache-2.0.
 - [OpenLLMetry JS](https://github.com/traceloop/openllmetry-js) — OpenTelemetry-based observability for LLM apps in TypeScript. Apache-2.0.
 
+## FAQ
+
+### Which TypeScript AI agent framework should I use?
+
+Mastra for an all-in-one stack, LangGraph.js when you want explicit control over state, the Vercel AI SDK when the UI is the centre of the app, and the OpenAI Agents SDK when handoffs between agents are the core idea. The [comparison table](#which-typescript-ai-agent-framework-should-i-use) has the details.
+
+### Can I build AI agents without Python?
+
+Yes. Every entry in this list treats TypeScript as its main language, from [agent frameworks](#agent-frameworks) to MCP, evals and tracing.
+
+### How do I build an MCP server in TypeScript?
+
+Start with the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk), or [FastMCP](https://github.com/punkpeye/fastmcp) if you want less boilerplate. See [MCP in TypeScript](#mcp-in-typescript).
+
 ## Contributing
 
 Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it's short. One project per pull request, a public repository, and one honest sentence about when to pick it.
@@ -105,4 +126,15 @@ Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it's sho
 ## Related lists
 
 - [Awesome](https://github.com/sindresorhus/awesome) — the index of awesome lists this one follows.
+
+## Related repositories
+
 - [AI Engineering Toolkit](https://github.com/arslanramay/ai-engineering-toolkit) — the wider list of tools for agents, MCP, RAG, local models and evaluation.
+- [Awesome AWS AI Engineering](https://github.com/arslanramay/awesome-aws-ai-engineering) — the same kind of list for AWS: Bedrock, AgentCore, Strands, SageMaker and CDK.
+- [Awesome GCP AI Engineering](https://github.com/arslanramay/awesome-gcp-ai-engineering) — the same kind of list for Google Cloud: ADK, A2A, Gemini, Vertex AI and Cloud Run.
+- [Claude Code Engineering Playbook](https://github.com/arslanramay/claude-code-engineering-playbook) — global CLAUDE.md rules, hooks and skills for Claude Code, each with the reason behind it.
+- [Production AI Backend](https://github.com/arslanramay/production-ai-backend) — a tested FastAPI reference service for putting an LLM behind an API: API keys, rate limits, idempotency, retries, streaming and evals.
+- [AI Agent Frameworks Compared](https://github.com/arslanramay/ai-agent-frameworks-compared) — one research-assistant agent built eight ways, with measured results and a decision guide.
+- [RAG Pipeline Cookbook](https://github.com/arslanramay/rag-pipeline-cookbook) — a RAG pipeline built from scratch in plain Python, from chunking to retrieval evals.
+- [MCP Server Cookbook](https://github.com/arslanramay/mcp-server-cookbook) — runnable lessons for building, securing, testing and deploying MCP servers in Python and TypeScript.
+- [LLM Evals and Guardrails Guide](https://github.com/arslanramay/llm-evals-and-guardrails-guide) — tested Python code for evals on LLM apps, RAG and agents, and guardrails against prompt injection.
